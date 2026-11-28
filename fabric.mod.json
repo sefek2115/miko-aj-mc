@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "santasleigh",
+  "version": "${version}",
+  "name": "Santa Sleigh",
+  "description": "Raz na godzinę po niebie przelatuje Święty Mikołaj z saniami i reniferami. Lekki, tylko tekstura na niebie - zero encji.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.santasleigh.SantaSleighClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
