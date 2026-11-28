@@ -16,6 +16,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Układa płaskie pliki w poprawną strukturę projektu Gradle
+      - name: Organize project files
+        run: |
+          mkdir -p src/main/java/dev/santasleigh
+          mkdir -p src/main/resources/assets/santasleigh/textures/gui
+
+          for f in SantaConfig.java SantaSleighClient.java; do
+            if [ -f "$f" ]; then mv "$f" src/main/java/dev/santasleigh/; fi
+          done
+
+          if [ -f fabric.mod.json ]; then
+            mv fabric.mod.json src/main/resources/
+          fi
+
+          if [ -f santa_sleigh.png ]; then
+            mv santa_sleigh.png src/main/resources/assets/santasleigh/textures/gui/
+          fi
+
+          echo "=== Struktura projektu ==="
+          find . -type f \
+            -not -path './.git/*' -not -path './.github/*' | sort
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,7 +57,6 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
-      # Po wypchnięciu tagu (np. v1.0.0) jar trafia do zakładki Releases
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
